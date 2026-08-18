@@ -12,7 +12,7 @@ export function Herosection() {
   return (
     <>
       <main className="relative w-full h-svh overflow-hidden bg-[#FDFDFD] dark:bg-[#111] text-black dark:text-white">
-        <div className="top-[20%] sm:top-1/4 left-1/2 z-10 absolute font-extrabold text-black dark:text-white text-xl sm:text-3xl md:text-5xl lg:text-6xl text-center tracking-tighter -translate-x-1/2 -translate-y-1/2 w-[90vw] sm:w-auto px-2 sm:px-0">
+        <div className="top-[20%] sm:top-1/4 left-1/2 z-10 absolute font-extrabold text-black dark:text-white text-4xl sm:text-3xl md:text-5xl lg:text-6xl text-center tracking-tighter -translate-x-1/2 -translate-y-1/2 w-[90vw] sm:w-auto px-2 sm:px-0">
           <VerticalCutReveal
             splitBy="characters"
             staggerDuration={0.025}
