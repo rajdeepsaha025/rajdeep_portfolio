@@ -111,17 +111,17 @@ export interface HowItWorksProps {
 }
 
 const DEFAULT_CARD_POSITIONS: StepPosition[] = [
-  { className: "md:absolute md:top-0 md:left-[15%]", rotate: "rotate-8" },
+  { className: "md:absolute md:top-0 md:left-[15%]", rotate: "md:rotate-8" },
   {
     className: "md:absolute md:top-[120px] md:right-[15%]",
-    rotate: "-rotate-8",
+    rotate: "md:-rotate-8",
   },
-  { className: "md:absolute md:top-[450px] md:left-[15%]", rotate: "rotate-8" },
+  { className: "md:absolute md:top-[450px] md:left-[15%]", rotate: "md:rotate-8" },
   {
     className: "md:absolute md:top-[570px] md:right-[10%]",
-    rotate: "-rotate-8",
+    rotate: "md:-rotate-8",
   },
-  { className: "md:absolute md:top-[850px] md:left-[15%]", rotate: "rotate-8" },
+  { className: "md:absolute md:top-[850px] md:left-[15%]", rotate: "md:rotate-8" },
 ];
 
 export default function HowItWorks({
@@ -131,35 +131,35 @@ export default function HowItWorks({
 }: HowItWorksProps) {
   const defaultFeatures: Step[] = [
     {
-      title: "Create Account",
+      title: "Started BCA",
       description:
-        "Sign up in minutes. Enter your details and verify your email to get started.",
+        "Began my BCA at Dr. B. C. Roy Engineering College, Durgapur, building a strong foundation in programming and computer science.",
       colorTheme: "orange",
     },
     {
-      title: "Verify Identity",
+      title: "Discovered Web Development",
       description:
-        "Complete your profile verification to ensure secure transactions and compliance.",
+        "Started exploring HTML, CSS and JavaScript and developed a passion for building interactive and responsive web applications.",
       colorTheme: "blue",
     },
     {
-      title: "Select Plan",
+      title: "Built Real Projects",
       description:
-        "Choose from a variety of investment plans tailored to your financial goals.",
+        "Worked on real-world projects using Django, JavaScript and modern web technologies, strengthening my development and problem-solving skills.",
       colorTheme: "purple",
     },
     {
-      title: "Analyze & Invest",
+      title: "Started MCA at SRM",
       description:
-        "Review returns and make your first investment with confidence.",
+        "Joined SRM Institute of Science and Technology, Kattankulathur, to pursue my MCA and deepen my software engineering knowledge.",
       colorTheme: "orange",
     },
     {
-      title: "Track Growth",
+      title: "SDE Intern at Sanvya",
       description:
-        "Monitor your portfolio in real-time and watch your wealth grow over time.",
+        "Started my journey as an SDE Intern at Sanvya, gaining hands-on experience and applying my development skills to real-world software engineering problems.",
       colorTheme: "blue",
-    },
+    }
   ];
 
   const data = features && features.length > 0 ? features : defaultFeatures;
@@ -174,7 +174,7 @@ export default function HowItWorks({
 
   return (
     <div
-      className={`max-md:pt-10 max-md:pb-25 md:py-20 px-8 relative ${className}`}
+      className={`max-md:pt-10 max-md:pb-16 md:py-20 px-4 sm:px-6 md:px-8 relative ${className}`}
     >
       <style>{`
         @keyframes flow-dash {
@@ -188,6 +188,22 @@ export default function HowItWorks({
           .animate-flow-dash {
             animation: none;
           }
+        }
+        /* Mobile vertical connector line between cards */
+        .mobile-steps-list > li:not(:last-child)::after {
+          content: '';
+          display: block;
+          width: 2px;
+          height: 32px;
+          margin: 0 auto;
+          background: repeating-linear-gradient(
+            to bottom,
+            currentColor 0,
+            currentColor 6px,
+            transparent 6px,
+            transparent 12px
+          );
+          opacity: 0.3;
         }
       `}</style>
       <div
@@ -210,13 +226,34 @@ export default function HowItWorks({
       <div className="from-transparent pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-gradient-to-l"></div>
 
       <div className="max-w-6xl mx-auto relative z-10">
+        {/* ── MOBILE layout: flat vertical list with dashed connector ── */}
+        <ul className="mobile-steps-list md:hidden flex flex-col max-w-sm mx-auto w-full">
+          {data.map((step, index) => {
+            const position = positions[index % positions.length];
+            return (
+              <li key={step.title}>
+                <Card
+                  number={`0${index + 1}`}
+                  title={step.title}
+                  description={step.description}
+                  colorTheme={step.colorTheme || "blue"}
+                  colors={step.colors}
+                  rotate=""
+                  className={position.className?.replace(/md:[^\s]+/g, "").trim()}
+                />
+              </li>
+            );
+          })}
+        </ul>
+
+        {/* ── DESKTOP layout: absolute positioned scattered cards ── */}
         <div
-          className="relative w-full max-w-[1000px] mx-auto flex flex-col space-y-8 md:space-y-0 md:block h-auto md:h-[var(--md-height)]"
+          className="hidden md:block relative w-full max-w-[1000px] mx-auto md:h-[var(--md-height)]"
           style={{ "--md-height": `${height}px` } as React.CSSProperties}
         >
           {data.length > 1 && (
             <svg
-              className="absolute top-0 left-0 w-full h-full pointer-events-none hidden md:block z-0"
+              className="absolute top-0 left-0 w-full h-full pointer-events-none z-0"
               viewBox={`0 0 1000 ${height}`}
               preserveAspectRatio="none"
             >

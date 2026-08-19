@@ -5,34 +5,6 @@ import { GlowCard } from '../ui/GlowCard';
 import { Certificate } from '../ui/certificate';
 import HowItWorks from '../ui/how-it-works';
 
-const visionFeatures = [
-    {
-        title: "10K+ Artists & $2M+ Paid",
-        description: "Massive scale and payouts: artists from 80 countries. $2M+ paid directly in year one. Zero hidden fees.",
-        colors: { bg: "bg-white", text: "text-[#1A3DE8]", border: "border-transparent" }
-    },
-    {
-        title: "100% Artist-owned",
-        description: "Every decision we make starts with the creator.",
-        colors: { bg: "bg-[#1A3DE8]", text: "text-white", border: "border-white/30" }
-    },
-    {
-        title: "Open access",
-        description: "No invite codes. No waiting lists. If you make art, you belong here.",
-        colors: { bg: "bg-white", text: "text-[#1A3DE8]", border: "border-transparent" }
-    },
-    {
-        title: "Global reach",
-        description: "Your work seen in 120+ countries from day one.",
-        colors: { bg: "bg-[#1A3DE8]", text: "text-white", border: "border-white/30" }
-    },
-    {
-        title: "Artist-first economics",
-        description: "You keep 90% of every sale. The remaining 10% funds the platform and the mission.",
-        colors: { bg: "bg-white", text: "text-[#1A3DE8]", border: "border-transparent" }
-    }
-];
-
 export function Storysection() {
     const [leetcodeStats, setLeetcodeStats] = useState({
         totalSolved: 27,
@@ -235,11 +207,11 @@ export function Storysection() {
 
                             {/* Solved ring card — larger */}
                             <div
-                                className="relative flex items-center gap-10 rounded-3xl px-10 py-8 overflow-hidden"
+                                className="relative flex flex-col sm:flex-row items-center gap-6 sm:gap-10 rounded-3xl px-6 sm:px-10 py-6 sm:py-8 overflow-hidden"
                                 style={{ background: 'rgba(0,0,0,0.06)', border: '1.5px solid rgba(0,0,0,0.12)' }}
                             >
                                 {/* Large donut chart (SVG) */}
-                                <svg width="140" height="140" viewBox="0 0 140 140" className="shrink-0" aria-hidden="true">
+                                <svg width="120" height="120" viewBox="0 0 140 140" className="shrink-0 sm:w-[140px] sm:h-[140px]" aria-hidden="true">
                                     <circle cx="70" cy="70" r="56" fill="none" stroke="rgba(0,0,0,0.1)" strokeWidth="12" />
                                     {/* Easy — green */}
                                     <circle cx="70" cy="70" r="56" fill="none" stroke="#22c55e" strokeWidth="12"
@@ -258,21 +230,21 @@ export function Storysection() {
                                 </svg>
 
                                 {/* Breakdown — larger text */}
-                                <div className="flex flex-col gap-4 min-w-[160px]">
+                                <div className="flex flex-col gap-4 w-full sm:min-w-[160px]">
                                     <div className="flex items-center gap-3">
                                         <span className="w-3 h-3 rounded-full bg-green-500 shrink-0" />
                                         <span className="text-sm font-semibold" style={{ color: '#15803d' }}>Easy</span>
-                                        <span className="text-sm font-bold ml-auto pl-6">{leetcodeStats.easySolved} <span className="font-normal opacity-50 text-xs">/ {leetcodeStats.totalEasy}</span></span>
+                                        <span className="text-sm font-bold ml-auto pl-4">{leetcodeStats.easySolved} <span className="font-normal opacity-50 text-xs">/ {leetcodeStats.totalEasy}</span></span>
                                     </div>
                                     <div className="flex items-center gap-3">
                                         <span className="w-3 h-3 rounded-full bg-yellow-500 shrink-0" />
                                         <span className="text-sm font-semibold" style={{ color: '#a16207' }}>Med.</span>
-                                        <span className="text-sm font-bold ml-auto pl-6">{leetcodeStats.mediumSolved} <span className="font-normal opacity-50 text-xs">/ {leetcodeStats.totalMedium}</span></span>
+                                        <span className="text-sm font-bold ml-auto pl-4">{leetcodeStats.mediumSolved} <span className="font-normal opacity-50 text-xs">/ {leetcodeStats.totalMedium}</span></span>
                                     </div>
                                     <div className="flex items-center gap-3">
                                         <span className="w-3 h-3 rounded-full bg-red-500 shrink-0" />
                                         <span className="text-sm font-semibold" style={{ color: '#b91c1c' }}>Hard</span>
-                                        <span className="text-sm font-bold ml-auto pl-6">{leetcodeStats.hardSolved} <span className="font-normal opacity-50 text-xs">/ {leetcodeStats.totalHard}</span></span>
+                                        <span className="text-sm font-bold ml-auto pl-4">{leetcodeStats.hardSolved} <span className="font-normal opacity-50 text-xs">/ {leetcodeStats.totalHard}</span></span>
                                     </div>
                                     <div className="mt-1 pt-3 border-t border-black/10 flex items-center gap-2">
                                         <span className="text-xs uppercase tracking-wider opacity-50">Global Rank</span>
@@ -343,7 +315,7 @@ export function Storysection() {
                     </p>
                     <hr className="my-[2vw] border-none border-t border-white/50" />
                     <div className="w-full">
-                        <HowItWorks className="bg-transparent dark:bg-transparent !px-0" features={visionFeatures} />
+                        <HowItWorks />
                     </div>
                 </FlowSection>
 
@@ -386,14 +358,6 @@ export function Storysection() {
                                 github: 'https://github.com/rajdeepsaha025/rajdeepsaha025',
                                 demo: 'https://github.com/rajdeepsaha025',
                                 color: 'green' as const,
-                            },
-                            {
-                                name: 'Sanvya Nexus',
-                                description: 'Healthcare platform Nexus — connecting patients and providers seamlessly.',
-                                tags: ['React', 'TypeScript', 'Tailwind'],
-                                github: 'https://github.com/sanvyahealth/Sanvya-Nexus',
-                                demo: 'https://github.com/sanvyahealth/Sanvya-Nexus',
-                                color: 'orange' as const,
                             },
                             {
                                 name: 'Nitrostack',
