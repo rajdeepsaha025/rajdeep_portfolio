@@ -79,7 +79,6 @@ const GlowCard: React.FC<GlowCardProps> = ({
     border: '1.5px solid transparent',
     borderRadius: '14px',
     transition: 'box-shadow 0.3s ease',
-    touchAction: 'none',
     overflow: 'hidden',
     ...inlineSize,
   };

@@ -4,7 +4,10 @@ export const ButtonRotate = () => {
 
   return (
     <div className="border p-0.5 sm:p-1 rounded-full border-dashed border-primary">
-      <Button className="relative w-[60px] h-[60px] sm:w-[100px] sm:h-[100px] rounded-full overflow-hidden p-0 grid place-content-center bg-primary dark:bg-[#fad036]">
+      <Button 
+        className="relative w-[60px] h-[60px] sm:w-[100px] sm:h-[100px] rounded-full overflow-hidden p-0 grid place-content-center bg-primary dark:bg-[#fad036]"
+        onClick={() => window.open('https://github.com/rajdeepsaha025', '_blank')}
+      >
         <p
           className="rotating-text absolute inset-0 text-[0.55rem] sm:text-xs"
           style={{

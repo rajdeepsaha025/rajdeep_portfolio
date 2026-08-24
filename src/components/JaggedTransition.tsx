@@ -90,6 +90,7 @@ const fragmentShader = `
   uniform float uTime;
   uniform vec3 uTopColor;
   uniform vec3 uBottomColor;
+  uniform float uTopAlpha;
   uniform float uNoiseScale;
   uniform float uEdgeThickness;
   uniform float uEdgeGlow;
@@ -139,7 +140,11 @@ const fragmentShader = `
     baseColor += glowColor * edgeHighlight;
     baseColor += vec3(1.0, 0.95, 0.9) * fibres;
 
-    gl_FragColor = vec4(baseColor, 1.0);
+    float alpha = mix(1.0, uTopAlpha, mask);
+    alpha = max(alpha, edgeHighlight);
+    alpha = max(alpha, fibres * 0.5);
+
+    gl_FragColor = vec4(baseColor, alpha);
   }
 `;
 
@@ -164,6 +169,8 @@ export interface JaggedTransitionProps {
   edgeGlow?: number;
   /** Additional CSS class */
   className?: string;
+  /** Whether the top section should be transparent */
+  transparentTop?: boolean;
 }
 
 function hexToVec3(hex: string): THREE.Vector3 {
@@ -194,6 +201,7 @@ export default function JaggedTransition({
   edgeThickness = 0.12,
   edgeGlow = 0.35,
   className = '',
+  transparentTop = false,
 }: JaggedTransitionProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -234,7 +242,7 @@ export default function JaggedTransition({
     const renderer = new THREE.WebGLRenderer({
       canvas,
       antialias: false,
-      alpha: false,
+      alpha: true,
     });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     rendererRef.current = renderer;
@@ -258,12 +266,13 @@ export default function JaggedTransition({
         uTime: { value: 0.0 },
         uTopColor: { value: hexToVec3(colors.top) },
         uBottomColor: { value: hexToVec3(colors.bottom) },
+        uTopAlpha: { value: transparentTop ? 0.0 : 1.0 },
         uNoiseScale: { value: noiseScale },
         uEdgeThickness: { value: edgeThickness },
         uEdgeGlow: { value: edgeGlow },
         uResolution: { value: new THREE.Vector2(1, 1) },
       },
-      transparent: false,
+      transparent: true,
       depthTest: false,
       depthWrite: false,
     });
@@ -339,7 +348,7 @@ export default function JaggedTransition({
         style={{
           height,
           width: '100%',
-          background: `linear-gradient(to bottom, ${colors.top}, ${colors.bottom})`,
+          background: transparentTop ? `linear-gradient(to bottom, transparent, ${colors.bottom})` : `linear-gradient(to bottom, ${colors.top}, ${colors.bottom})`,
         }}
       />
     );
@@ -356,12 +365,18 @@ export default function JaggedTransition({
         overflow: 'hidden',
       }}
     >
+      {/* Top fade to match the section above in transparentTop mode */}
+      {transparentTop && (
+        <div className="absolute top-0 left-0 w-full h-full bg-gradient-to-b from-[#FDFDFD]/80 via-[#FDFDFD] to-[#FDFDFD] dark:from-black/80 dark:via-black dark:to-black pointer-events-none z-0" />
+      )}
       <canvas
         ref={canvasRef}
         style={{
           display: 'block',
           width: '100%',
           height: '100%',
+          position: 'relative',
+          zIndex: 1,
         }}
       />
     </div>

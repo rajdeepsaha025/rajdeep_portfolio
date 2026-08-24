@@ -40,9 +40,9 @@ const Card = ({
   colors: customColors,
 }: CardProps) => {
   const defaultBgColors = {
-    orange: "bg-orange-50 dark:bg-orange-500/10",
-    blue: "bg-blue-50 dark:bg-blue-500/10",
-    purple: "bg-purple-50 dark:bg-purple-500/10",
+    orange: "bg-orange-50 dark:bg-black/50 dark:backdrop-blur-sm",
+    blue: "bg-blue-50 dark:bg-black/50 dark:backdrop-blur-sm",
+    purple: "bg-purple-50 dark:bg-black/50 dark:backdrop-blur-sm",
   };
   const defaultTextColors = {
     orange: "text-orange-500 dark:text-orange-400",

@@ -17,6 +17,7 @@ function cx(...parts: Array<string | undefined | false | null>): string {
 
 export interface FlowSectionProps {
   className?: string;
+  innerClassName?: string;
   style?: React.CSSProperties;
   children: React.ReactNode;
   'aria-label'?: string;
@@ -24,6 +25,7 @@ export interface FlowSectionProps {
 
 export const FlowSection: React.FC<FlowSectionProps> = ({
   className,
+  innerClassName,
   style = {},
   children,
   'aria-label': ariaLabel,
@@ -36,7 +38,8 @@ export const FlowSection: React.FC<FlowSectionProps> = ({
     <div
       data-flow-inner
       className={cx(
-        'flow-art-container relative flex min-h-screen w-full flex-col justify-between gap-4 sm:gap-6 px-4 sm:px-[4vw] pt-6 sm:pt-[clamp(2rem,8vw,4vw)] pb-4 sm:pb-[4vw]'
+        'flow-art-container relative flex min-h-screen w-full flex-col justify-between gap-4 sm:gap-6 px-4 sm:px-[4vw] pt-6 sm:pt-[clamp(2rem,8vw,4vw)] pb-4 sm:pb-[4vw]',
+        innerClassName
       )}
       style={{ transformOrigin: 'bottom left', ...style }}
     >

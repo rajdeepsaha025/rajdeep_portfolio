@@ -4,6 +4,7 @@ import profileImg from '../../asset/img/profile.png';
 import { GlowCard } from '../ui/GlowCard';
 import { Certificate } from '../ui/certificate';
 import HowItWorks from '../ui/how-it-works';
+import { VerticalCutReveal } from '../ui/vertical-cut-reveal';
 
 export function Storysection() {
     const [leetcodeStats, setLeetcodeStats] = useState({
@@ -60,123 +61,73 @@ export function Storysection() {
                         <div className="flex flex-col justify-between flex-1">
                             <div>
                                 <h1 className="text-[clamp(2.5rem,8vw,8rem)] font-bold leading-[0.85] uppercase tracking-tight">
-                                    Creating
-                                    <br />
-                                    Without
-                                    <br />
-                                    Limits
+                                    <VerticalCutReveal
+                                        splitBy="lines"
+                                        staggerDuration={0.1}
+                                        staggerFrom="first"
+                                        transition={{ type: "spring", stiffness: 200, damping: 21 }}
+                                    >
+                                        {`Creating\nWithout\nLimits`}
+                                    </VerticalCutReveal>
                                 </h1>
                             </div>
                             <hr className="my-[2vw] border-none border-t border-black opacity-100" />
                             <p className="mt-auto max-w-[50ch] text-[clamp(1rem,2.5vw,2rem)] font-normal leading-relaxed">
-                                Hi, I'm Rajdeep Saha, an MCA student passionate about software development, frontend engineering,
-                                and building practical digital products. I enjoy turning ideas into clean, functional,
-                                and user-friendly applications while continuously learning modern technologies.
+                                <VerticalCutReveal
+                                    splitBy="words"
+                                    staggerDuration={0.015}
+                                    staggerFrom="first"
+                                    transition={{ type: "spring", stiffness: 150, damping: 20, delay: 0.3 }}
+                                >
+                                    Hi, I'm Rajdeep Saha, an MCA student passionate about software development, frontend engineering, and building practical digital products. I enjoy turning ideas into clean, functional, and user-friendly applications while continuously learning modern technologies.
+                                </VerticalCutReveal>
                             </p>
                         </div>
                     </div>
                     <div className="w-[90vw] mx-auto my-auto">
                         <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-[3vw]">
                             <div className="min-w-0 sm:min-w-[140px] flex-1">
-                                <p className="mb-2 text-sm font-bold uppercase tracking-wider">Academics</p>
+                                <p className="mb-2 text-sm font-bold uppercase tracking-wider">
+                                    <VerticalCutReveal splitBy="characters" staggerDuration={0.02} staggerFrom="first" transition={{ type: "spring", stiffness: 200, damping: 21, delay: 0.5 }}>
+                                        Academics
+                                    </VerticalCutReveal>
+                                </p>
                                 <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-                                    I am currently pursuing my Master of Computer Applications (MCA) at
-                                    SRM Institute of Science and Technology, Kattankulathur. My primary interests
-                                    lie in frontend development, AI-powered applications, problem solving, and modern web technologies.
+                                    <VerticalCutReveal splitBy="words" staggerDuration={0.01} staggerFrom="first" transition={{ type: "spring", stiffness: 150, damping: 20, delay: 0.7 }}>
+                                        I am currently pursuing my Master of Computer Applications (MCA) at SRM Institute of Science and Technology, Kattankulathur. My primary interests lie in frontend development, AI-powered applications, problem solving, and modern web technologies.
+                                    </VerticalCutReveal>
                                 </p>
                             </div>
                             <div className="min-w-0 sm:min-w-[140px] flex-1">
-                                <p className="mb-2 text-sm font-bold uppercase tracking-wider">Intrest</p>
+                                <p className="mb-2 text-sm font-bold uppercase tracking-wider">
+                                    <VerticalCutReveal splitBy="characters" staggerDuration={0.02} staggerFrom="first" transition={{ type: "spring", stiffness: 200, damping: 21, delay: 0.7 }}>
+                                        Interest
+                                    </VerticalCutReveal>
+                                </p>
                                 <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-                                    I started my journey with programming out of curiosity and gradually developed
-                                    a strong interest in creating real-world applications that combine creativity with logic.
-                                    Over time, I have worked on academic projects, self-learning projects, and hands-on experiments
-                                    involving React, JavaScript, Python, databases, APIs, and AI tools.
+                                    <VerticalCutReveal splitBy="words" staggerDuration={0.01} staggerFrom="first" transition={{ type: "spring", stiffness: 150, damping: 20, delay: 0.9 }}>
+                                        I started my journey with programming out of curiosity and gradually developed a strong interest in creating real-world applications that combine creativity with logic. Over time, I have worked on academic projects, self-learning projects, and hands-on experiments involving React, JavaScript, Python, databases, APIs, and AI tools.
+                                    </VerticalCutReveal>
                                 </p>
                             </div>
                             <div className="min-w-0 sm:min-w-[140px] flex-1">
-                                <p className="mb-2 text-sm font-bold uppercase tracking-wider">Believe</p>
+                                <p className="mb-2 text-sm font-bold uppercase tracking-wider">
+                                    <VerticalCutReveal splitBy="characters" staggerDuration={0.02} staggerFrom="first" transition={{ type: "spring", stiffness: 200, damping: 21, delay: 0.9 }}>
+                                        Believe
+                                    </VerticalCutReveal>
+                                </p>
                                 <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-                                    I believe in continuous learning and improving through practical implementation.
-                                    My goal is to become a highly skilled software developer capable of building scalable
-                                    applications and impactful digital solutions.
+                                    <VerticalCutReveal splitBy="words" staggerDuration={0.01} staggerFrom="first" transition={{ type: "spring", stiffness: 150, damping: 20, delay: 1.1 }}>
+                                        I believe in continuous learning and improving through practical implementation. My goal is to become a highly skilled software developer capable of building scalable applications and impactful digital solutions.
+                                    </VerticalCutReveal>
                                 </p>
                             </div>
                         </div>
                     </div>
                 </FlowSection>
 
-                {/* <FlowSection aria-label="La mission" style={{ backgroundColor: '#000', color: '#fff' }}>
-                    <p className="text-xs font-bold uppercase tracking-[0.2em]">02 — The mission</p>
-                    <hr className="my-[2vw] border-none border-t border-white/60" />
-                    <div>
-                        <h2
-                            className="text-[clamp(3.5rem,12vw,14rem)] font-bold leading-[0.85] uppercase tracking-tight"
-                        >
-                            Art
-                            <br />
-                            First
-                            <br />
-                            Always
-                        </h2>
-                    </div>
-                    <hr className="my-[2vw] border-none border-t border-white/60" />
-                    <p className="max-w-[50ch] text-[clamp(1rem,2.5vw,2rem)] font-normal leading-relaxed">
-                        A global community built for artists, by artists. We&apos;re rewriting the rules of how
-                        creative work gets seen, shared, and valued.
-                    </p>
-                    <hr className="my-[2vw] border-none border-t border-white/60" />
-                    <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-[3vw]">
-                        <div className="min-w-0 sm:min-w-[140px] flex-1">
-                            <p className="mb-2 text-sm font-bold uppercase tracking-wider">Discovery</p>
-                            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-                                Human-curated collections that put real eyes on real art. No algorithms deciding your
-                                fate.
-                            </p>
-                        </div>
-                        <div className="min-w-0 sm:min-w-[140px] flex-1">
-                            <p className="mb-2 text-sm font-bold uppercase tracking-wider">Community</p>
-                            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-                                Find collaborators, mentors, and fellow creatives who push your work forward.
-                            </p>
-                        </div>
-                        <div className="min-w-[180px] flex-1">
-                            <p className="mb-2 text-sm font-bold uppercase tracking-wider">Value</p>
-                            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-                                Fair pricing. Transparent commissions. Artists keep what they earn. Always.
-                            </p>
-                        </div>
-                    </div>
-                    <hr className="my-[2vw] border-none border-t border-white/60" />
-                    <div className="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-[3vw]">
-                        <div className="min-w-0 sm:min-w-[140px] flex-1">
-                            <p className="mb-2 text-sm font-bold uppercase tracking-wider">Exhibitions</p>
-                            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-                                Virtual and physical showcases curated from our global network.
-                            </p>
-                        </div>
-                        <div className="min-w-[180px] flex-1">
-                            <p className="mb-2 text-sm font-bold uppercase tracking-wider">Mentorship</p>
-                            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-                                Paired guidance from established artists who&apos;ve walked the path.
-                            </p>
-                        </div>
-                        <div className="min-w-[180px] flex-1">
-                            <p className="mb-2 text-sm font-bold uppercase tracking-wider">Residencies</p>
-                            <p className="text-[clamp(0.85rem,1.3vw,1.05rem)] leading-relaxed opacity-75">
-                                Access funded creative retreats around the world.
-                            </p>
-                        </div>
-                    </div>
-                    <hr className="my-[2vw] border-none border-t border-white/60" />
-                    <p className="mt-auto ml-auto max-w-[50ch] text-right text-[clamp(1rem,2.5vw,2rem)] font-normal leading-relaxed">
-                        Every feature we build starts with one question — does this serve the artist?
-                    </p>
-                </FlowSection> */}
-
-                <FlowSection aria-label="LeetCode and Certifications" style={{ backgroundColor: '#F5F0E8', color: '#000' }}>
-                    <p className="text-xs font-bold uppercase tracking-[0.2em]">03 — Skills &amp; Credentials</p>
-                    <hr className="my-[2vw] border-none border-t border-black/60" />
+                <FlowSection aria-label="LeetCode and Certifications" innerClassName="bg-[#F5F0E8] text-[#000] dark:bg-[#1a1a1a] dark:text-[#f3f4f6]">                    <p className="text-xs font-bold uppercase tracking-[0.2em]">03 — Skills &amp; Credentials</p>
+                    <hr className="my-[2vw] border-none border-t border-black/60 dark:border-white/30" />
 
                     {/* Section heading */}
                     <div>
@@ -189,7 +140,7 @@ export function Storysection() {
                         </h2>
                     </div>
 
-                    <hr className="my-[2vw] border-none border-t border-black/60" />
+                    <hr className="my-[2vw] border-none border-t border-black/60 dark:border-white/30" />
 
                     {/* ── LeetCode stats ── */}
                     <div className="flex flex-col lg:flex-row gap-[4vw] items-start">
@@ -207,12 +158,12 @@ export function Storysection() {
 
                             {/* Solved ring card — larger */}
                             <div
-                                className="relative flex flex-col sm:flex-row items-center gap-6 sm:gap-10 rounded-3xl px-6 sm:px-10 py-6 sm:py-8 overflow-hidden"
+                                className="relative flex flex-col sm:flex-row items-center gap-6 sm:gap-10 rounded-3xl px-6 sm:px-10 py-6 sm:py-8 overflow-hidden dark:bg-white/5 dark:border-white/10"
                                 style={{ background: 'rgba(0,0,0,0.06)', border: '1.5px solid rgba(0,0,0,0.12)' }}
                             >
                                 {/* Large donut chart (SVG) */}
                                 <svg width="120" height="120" viewBox="0 0 140 140" className="shrink-0 sm:w-[140px] sm:h-[140px]" aria-hidden="true">
-                                    <circle cx="70" cy="70" r="56" fill="none" stroke="rgba(0,0,0,0.1)" strokeWidth="12" />
+                                    <circle cx="70" cy="70" r="56" fill="none" stroke="currentColor" strokeOpacity="0.1" strokeWidth="12" />
                                     {/* Easy — green */}
                                     <circle cx="70" cy="70" r="56" fill="none" stroke="#22c55e" strokeWidth="12"
                                         strokeDasharray={`${leetcodeStats.totalSolved > 0 ? (leetcodeStats.easySolved / leetcodeStats.totalSolved) * 352 : 0} 352`} strokeDashoffset="0"
@@ -233,20 +184,20 @@ export function Storysection() {
                                 <div className="flex flex-col gap-4 w-full sm:min-w-[160px]">
                                     <div className="flex items-center gap-3">
                                         <span className="w-3 h-3 rounded-full bg-green-500 shrink-0" />
-                                        <span className="text-sm font-semibold" style={{ color: '#15803d' }}>Easy</span>
+                                        <span className="text-sm font-semibold text-green-700 dark:text-green-500">Easy</span>
                                         <span className="text-sm font-bold ml-auto pl-4">{leetcodeStats.easySolved} <span className="font-normal opacity-50 text-xs">/ {leetcodeStats.totalEasy}</span></span>
                                     </div>
                                     <div className="flex items-center gap-3">
                                         <span className="w-3 h-3 rounded-full bg-yellow-500 shrink-0" />
-                                        <span className="text-sm font-semibold" style={{ color: '#a16207' }}>Med.</span>
+                                        <span className="text-sm font-semibold text-yellow-700 dark:text-yellow-500">Med.</span>
                                         <span className="text-sm font-bold ml-auto pl-4">{leetcodeStats.mediumSolved} <span className="font-normal opacity-50 text-xs">/ {leetcodeStats.totalMedium}</span></span>
                                     </div>
                                     <div className="flex items-center gap-3">
                                         <span className="w-3 h-3 rounded-full bg-red-500 shrink-0" />
-                                        <span className="text-sm font-semibold" style={{ color: '#b91c1c' }}>Hard</span>
+                                        <span className="text-sm font-semibold text-red-700 dark:text-red-500">Hard</span>
                                         <span className="text-sm font-bold ml-auto pl-4">{leetcodeStats.hardSolved} <span className="font-normal opacity-50 text-xs">/ {leetcodeStats.totalHard}</span></span>
                                     </div>
-                                    <div className="mt-1 pt-3 border-t border-black/10 flex items-center gap-2">
+                                    <div className="mt-1 pt-3 border-t border-black/10 dark:border-white/20 flex items-center gap-2">
                                         <span className="text-xs uppercase tracking-wider opacity-50">Global Rank</span>
                                         <span className="text-sm font-bold">#{leetcodeStats.ranking.toLocaleString()}</span>
                                     </div>
@@ -273,7 +224,7 @@ export function Storysection() {
                         </div>
                     </div>
 
-                    <hr className="my-[2vw] border-none border-t border-black/60" />
+                    <hr className="my-[2vw] border-none border-t border-black/60 dark:border-white/30" />
 
                     {/* ── Certifications ── */}
                     <div className="flex flex-col items-center text-center">
@@ -282,12 +233,14 @@ export function Storysection() {
                             <Certificate
                                 title="React Basics"
                                 subtitle="Coursera · Meta"
+                                recipient="Rajdeep Saha"
                                 date="September 2025"
                                 href="https://www.coursera.org/account/accomplishments/verify/8D9N45FIXTQA"
                             />
                             <Certificate
                                 title="AI-ML Virtual Internship"
                                 subtitle="AICTE · EduSkills"
+                                recipient="Rajdeep Saha"
                                 date="June 2026"
                                 href='https://certificate.eduskillsfoundation.org/verify/45f5a353d5b07bfa5de3/45f5a353d5b07bfa5de3'
                             />
@@ -319,7 +272,7 @@ export function Storysection() {
                     </div>
                 </FlowSection>
 
-                <FlowSection aria-label="Projects" style={{ backgroundColor: '#000', color: '#fff' }}>
+                <FlowSection aria-label="Projects" style={{ backgroundColor: '#000000', color: '#fff' }}>
                     <p className="text-xs font-bold uppercase tracking-[0.2em]">05 — Projects</p>
                     <hr className="my-[2vw] border-none border-t border-white/20" />
                     <div>

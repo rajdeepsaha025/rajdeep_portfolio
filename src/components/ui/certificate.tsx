@@ -1,5 +1,4 @@
-
-import { Award } from "lucide-react"
+import { Award, ExternalLink } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 export interface CertificateProps {
@@ -40,11 +39,14 @@ export function Certificate({
         "relative z-0",
         "flex flex-col items-center justify-center rounded-xl border-2 border-dotted p-2",
         "overflow-hidden",
-        href && "hover:border-[oklch(0.205_0_0)] hover:opacity-90 transition-all cursor-pointer",
+        href && "hover:border-[oklch(0.205_0_0)] hover:opacity-90 transition-all cursor-pointer group",
         className
       )}
     >
-      <div className="bg-white text-black z-10 rounded-sm border border-[oklch(0.922_0_0)] p-6 px-8 text-center">
+      <div className="bg-white text-black z-10 rounded-sm border border-[oklch(0.922_0_0)] p-6 px-8 text-center relative w-full h-full">
+        {href && (
+          <ExternalLink className="absolute top-2 right-2 h-4 w-4 text-[oklch(0.556_0_0)] opacity-40 group-hover:opacity-100 transition-opacity" />
+        )}
         <Badge />
         <h1
           className={cn(

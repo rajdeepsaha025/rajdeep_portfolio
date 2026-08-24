@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react"
-import { type AnimationOptions, motion } from "framer-motion";
+import { type AnimationOptions, motion, useInView } from "framer-motion";
 import { cn } from "@/lib/utils"
 
 interface TextProps {
@@ -65,6 +65,7 @@ const VerticalCutReveal = forwardRef<VerticalCutRevealRef, TextProps>(
     ref
   ) => {
     const containerRef = useRef<HTMLSpanElement>(null)
+    const isInView = useInView(containerRef, { once: true, margin: "-10% 0px" })
     const text = typeof children === "string" ? children : children?.toString() || ""
     const [isAnimating, setIsAnimating] = useState(false)
 
@@ -133,10 +134,10 @@ const VerticalCutReveal = forwardRef<VerticalCutRevealRef, TextProps>(
     }))
 
     useEffect(() => {
-      if (autoStart) {
+      if (autoStart && isInView) {
         startAnimation()
       }
-    }, [autoStart])
+    }, [autoStart, isInView, startAnimation])
 
     // Loop: when isAnimating goes false after a reset, restart after loopDelay
     useEffect(() => {
