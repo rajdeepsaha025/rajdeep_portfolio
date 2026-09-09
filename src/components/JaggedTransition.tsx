@@ -244,7 +244,8 @@ export default function JaggedTransition({
       antialias: false,
       alpha: true,
     });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    // Cap DPR to 1.5 for performance on mobile devices with ultra-high density screens
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
     rendererRef.current = renderer;
 
     // ── Scene & Camera ──
@@ -316,9 +317,20 @@ export default function JaggedTransition({
       attributeFilter: ['class'],
     });
 
+    // ── Intersection Observer ──
+    let isVisible = false;
+    const intersectionObserver = new IntersectionObserver(([entry]) => {
+      isVisible = entry.isIntersecting;
+    }, { rootMargin: "100px" });
+    intersectionObserver.observe(container);
+
     // ── Render loop ──
     const animate = () => {
       rafRef.current = requestAnimationFrame(animate);
+      
+      // Skip heavy GPU work when not in viewport
+      if (!isVisible) return;
+
       material.uniforms.uProgress.value = progressRef.current.value;
       material.uniforms.uTime.value = clockRef.current.getElapsedTime();
       renderer.render(scene, camera);
@@ -331,6 +343,7 @@ export default function JaggedTransition({
       trigger.kill();
       resizeObserver.disconnect();
       mutationObserver.disconnect();
+      intersectionObserver.disconnect();
       geometry.dispose();
       material.dispose();
       renderer.dispose();

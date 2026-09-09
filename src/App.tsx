@@ -11,7 +11,7 @@ const App = () => {
     <>
       {/* Curtain Theme Toggle — fixed in top-right corner */}
       <div className="fixed top-[10px] right-[10px] sm:top-[16px] sm:right-[20px] z-[10000]">
-        <ThemeToggle variant="icon" defaultTheme="dark" />
+        <ThemeToggle variant="icon" defaultTheme="light" />
       </div>
       <div className="fixed top-[10px] left-[10px] sm:top-[16px] sm:left-[20px] z-10000">
         <ButtonRotate />
@@ -45,7 +45,7 @@ const App = () => {
         topColor="#000000"
         bottomColor="#ffffff"
         topColorDark="#000000"
-        bottomColorDark="#000000"
+        bottomColorDark="#111111"
         height="300px"
         noiseScale={3.0}
         edgeThickness={0.12}

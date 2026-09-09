@@ -1,4 +1,5 @@
-import ContactCards from "@/components/ui/contact-cards";
+import ContactCards, { GithubCard, GithubIcon } from "@/components/ui/contact-cards";
+import profileImg from '../../asset/img/profile.png';
 
 const ICONS_ROW1 = [
     "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg",
@@ -31,7 +32,7 @@ const repeatedIcons = (icons: string[], repeat = 4) => Array.from({ length: repe
 
 export default function Integration() {
     return (
-        <section className="relative py-32 overflow-hidden bg-white dark:bg-black z-0">
+        <section className="relative py-32 overflow-hidden bg-white dark:bg-[#111111] z-0">
             {/* Light grid background */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.04)_1px,transparent_1px)] dark:bg-[radial-gradient(circle_at_center,rgba(255,255,255,0.04)_1px,transparent_1px)] [background-size:24px_24px] -z-10" />
 
@@ -47,11 +48,29 @@ export default function Integration() {
                     I’m always open to new collaborations, projects, and opportunities to contribute my skills and learn.
                 </p>
 
-                <div className="relative mt-8 flex justify-center h-24 items-center">
+                <div className="relative mt-8 flex flex-col justify-center items-center gap-8 z-20">
+                    <div className="bg-white dark:bg-zinc-900 rounded-3xl shadow-xl ring ring-zinc-900/10 dark:ring-zinc-100/10 p-2 overflow-hidden w-fit">
+                        <GithubCard
+                            github={{ 
+                                username: 'rajdeepsaha025', 
+                                url: 'https://github.com/rajdeepsaha025',
+                                avatar: <img src={profileImg} alt="Rajdeep Saha" className="block size-10 shrink-0 rounded-full object-cover" />
+                            }}
+                            contributionsLabel="contributions in the last year"
+                        />
+                    </div>
+
                     <ContactCards
                         email="rajdeepsaha20032003@gmail.com"
-                        github={{ username: 'rajdeepsaha025', url: 'https://github.com/rajdeepsaha025' }}
                         links={[
+                            {
+                                label: 'GitHub',
+                                href: 'https://github.com/rajdeepsaha025',
+                                icon: <GithubIcon />,
+                                card: (
+                                    <div className="px-4 py-2 text-sm font-medium whitespace-nowrap text-black dark:text-white">View GitHub Profile</div>
+                                )
+                            },
                             {
                                 label: 'LinkedIn',
                                 href: 'https://linkedin.com/in/rajdeep025',
@@ -59,9 +78,9 @@ export default function Integration() {
                                 card: (
                                     <div className="w-72">
                                         <div className="h-16 bg-gradient-to-br from-[#0A66C2] to-[#0A66C2]/30" />
-                                        <div className="flex flex-col gap-1 px-4 pt-2 pb-4">
+                                        <div className="flex flex-col gap-1 px-4 pt-2 pb-4 text-left">
                                             <div className="-mt-11 mb-1 w-fit">
-                                                <span className="block size-14 rounded-full bg-gradient-to-br from-[#0A66C2] to-blue-400 ring-4 ring-white dark:ring-zinc-900" />
+                                                <img src={profileImg} alt="Rajdeep Saha" className="block size-14 rounded-full ring-4 ring-white dark:ring-zinc-900 object-cover" />
                                             </div>
                                             <span className="font-medium text-black dark:text-white">Rajdeep Saha</span>
                                             <span className="text-sm text-zinc-500">Software Developer</span>
@@ -94,8 +113,8 @@ export default function Integration() {
                     </div>
 
                     {/* Fade overlays */}
-                    <div className="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-white dark:from-black to-transparent pointer-events-none" />
-                    <div className="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-white dark:from-black to-transparent pointer-events-none" />
+                    <div className="absolute left-0 top-0 h-full w-24 bg-gradient-to-r from-white dark:from-[#111111] to-transparent pointer-events-none" />
+                    <div className="absolute right-0 top-0 h-full w-24 bg-gradient-to-l from-white dark:from-[#111111] to-transparent pointer-events-none" />
                 </div>
             </div>
 
@@ -110,9 +129,11 @@ export default function Integration() {
         }
         .animate-scroll-left {
           animation: scroll-left 30s linear infinite;
+          will-change: transform;
         }
         .animate-scroll-right {
           animation: scroll-right 30s linear infinite;
+          will-change: transform;
         }
       `}</style>
         </section>

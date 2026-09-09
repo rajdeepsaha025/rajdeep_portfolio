@@ -8,14 +8,14 @@ import { VerticalCutReveal } from '../ui/vertical-cut-reveal';
 
 export function Storysection() {
     const [leetcodeStats, setLeetcodeStats] = useState({
-        totalSolved: 27,
-        easySolved: 11,
-        totalEasy: 957,
-        mediumSolved: 14,
-        totalMedium: 2093,
+        totalSolved: 35,
+        easySolved: 17,
+        totalEasy: 963,
+        mediumSolved: 16,
+        totalMedium: 2111,
         hardSolved: 2,
-        totalHard: 959,
-        ranking: 3728730
+        totalHard: 973,
+        ranking: 3340128
     });
 
     useEffect(() => {
